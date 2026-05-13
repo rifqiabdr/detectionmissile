@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>
+    Detection Missile Indonesia
+  </title>
+
+  <!-- STYLE -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- LEAFLET -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  >
+
+  <!-- CHART -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- LEAFLET -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+</head>
+
+<body>
+
+  <!-- DISCLAIMER -->
+
+  <div class="disclaimer">
+
+    WEBSITE INI HANYA SIMULASI EDUKASI
+    DAN VISUALISASI DATA FIKTIF
+    UNTUK PEMBELAJARAN MITIGASI,
+    ANALISIS INFRASTRUKTUR,
+    DAN TEKNOLOGI DASHBOARD FUTURISTIK.
+
+  </div>
+
+  <!-- LOADING -->
+
+  <div id="loading-screen">
+
+    <div class="loading-box">
+
+      <h1>
+        INITIALIZING AI COMMAND CENTER
+      </h1>
+
+      <div class="loading-bar">
+
+        <div class="loading-progress"></div>
+
+      </div>
+
+      <p>
+        Menghubungkan sistem simulasi nasional...
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- BACKGROUND -->
+
+  <div class="grid-bg"></div>
+
+  <div class="scanline"></div>
+
+  <div class="radar"></div>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-content glass">
+
+      <h1>
+        Detection Missile Indonesia
+      </h1>
+
+      <p>
+
+        Dashboard AI futuristik untuk
+        simulasi edukasi nasional,
+        analisis infrastruktur,
+        monitoring logistik,
+        dan visualisasi strategis Indonesia.
+
+      </p>
+
+      <button id="enterBtn">
+
+        ENTER COMMAND CENTER
+
+      </button>
+
+      <div class="hero-stats">
+
+        <div class="hero-card">
+
+          <h2>38</h2>
+
+          <span>Provinsi</span>
+
+        </div>
+
+        <div class="hero-card">
+
+          <h2>24/7</h2>
+
+          <span>AI Monitoring</span>
+
+        </div>
+
+        <div class="hero-card">
+
+          <h2>98%</h2>
+
+          <span>Simulation Coverage</span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- DASHBOARD -->
+
+  <main id="dashboard">
+
+    <!-- TOPBAR -->
+
+    <section class="topbar glass">
+
+      <div>
+
+        <h2>
+          NATIONAL COMMAND CENTER
+        </h2>
+
+        <p id="clock"></p>
+
+      </div>
+
+      <div class="top-actions">
+
+        <input
+          type="text"
+          id="searchProvince"
+          placeholder="Cari provinsi..."
+        >
+
+        <button id="themeToggle">
+
+          Dark / Light
+
+        </button>
+
+        <button onclick="window.print()">
+
+          Export PDF
+
+        </button>
+
+        <button id="fullscreenBtn">
+
+          Fullscreen
+
+        </button>
+
+        <button onclick="randomAIAlert()">
+
+          TEST AI SUARA
+
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- STATUS -->
+
+    <section class="status-grid">
+
+      <div class="status-card glass">
+
+        <h3>
+          AI CORE
+        </h3>
+
+        <span class="online">
+          ONLINE
+        </span>
+
+      </div>
+
+      <div class="status-card glass">
+
+        <h3>
+          SATELLITE
+        </h3>
+
+        <span class="online">
+          ACTIVE
+        </span>
+
+      </div>
+
+      <div class="status-card glass">
+
+        <h3>
+          ENERGY GRID
+        </h3>
+
+        <span class="warning">
+          82%
+        </span>
+
+      </div>
+
+      <div class="status-card glass">
+
+        <h3>
+          LOGISTICS
+        </h3>
+
+        <span class="online">
+          STABLE
+        </span>
+
+      </div>
+
+    </section>
+
+    <!-- OVERVIEW -->
+
+    <section class="overview-grid">
+
+      <div class="overview-card glass">
+
+        <h3>
+          Risiko Nasional
+        </h3>
+
+        <div class="risk-bar">
+
+          <div class="risk-fill"></div>
+
+        </div>
+
+        <h2>
+          78%
+        </h2>
+
+      </div>
+
+      <div class="overview-card glass">
+
+        <h3>
+          Infrastruktur Nasional
+        </h3>
+
+        <h2>
+          12,540+
+        </h2>
+
+      </div>
+
+      <div class="overview-card glass">
+
+        <h3>
+          Stabilitas AI
+        </h3>
+
+        <h2>
+          84%
+        </h2>
+
+      </div>
+
+      <div class="overview-card glass">
+
+        <h3>
+          Jalur Logistik
+        </h3>
+
+        <h2>
+          2,341
+        </h2>
+
+      </div>
+
+    </section>
+
+    <!-- CHART -->
+
+    <section class="chart-grid">
+
+      <div class="chart-card glass">
+
+        <h3>
+          Analisis Dampak Nasional
+        </h3>
+
+        <canvas id="impactChart"></canvas>
+
+      </div>
+
+      <div class="chart-card glass">
+
+        <h3>
+          Simulasi Recovery
+        </h3>
+
+        <canvas id="recoveryChart"></canvas>
+
+      </div>
+
+    </section>
+
+    <!-- MAP -->
+
+    <section class="map-section glass">
+
+      <h2>
+        Interactive Indonesia Map
+      </h2>
+
+      <div id="map"></div>
+
+    </section>
+
+    <!-- ALERT -->
+
+    <section class="alerts-section glass">
+
+      <h2>
+        Live AI Alert
+      </h2>
+
+      <div id="alertsContainer">
+
+        <div class="alert-item">
+
+          AI monitoring aktif
+          pada jalur logistik barat.
+
+        </div>
+
+        <div class="alert-item">
+
+          Simulasi recovery nasional
+          berhasil diperbarui.
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- DETAIL -->
+
+    <section class="province-section glass">
+
+      <h2>
+        Province Analysis
+      </h2>
+
+      <div id="provinceDetails">
+
+        Klik marker provinsi
+        untuk melihat detail analisis.
+
+      </div>
+
+    </section>
+
+    <!-- CHATBOT -->
+
+    <section class="chatbot-panel glass">
+
+      <div class="chatbot-header">
+
+        <h2>
+          AI Strategic Assistant
+        </h2>
+
+      </div>
+
+      <div id="chatbot-messages">
+
+      </div>
+
+      <div class="chatbot-input-box">
+
+        <input
+          type="text"
+          id="chatbot-input"
+          placeholder="Tanyakan analisis provinsi..."
+        >
+
+        <button onclick="sendAIMessage()">
+
+          SEND
+
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- TERMINAL -->
+
+    <section class="terminal-panel glass">
+
+      <h2>
+        AI Terminal System
+      </h2>
+
+      <div id="terminal">
+
+        <p>> SYSTEM ONLINE</p>
+
+        <p>> SATELLITE CONNECTED</p>
+
+        <p>> AI ANALYTICS ACTIVE</p>
+
+        <p>> LOGISTICS MONITORING RUNNING</p>
+
+        <p>> NATIONAL RECOVERY STABLE</p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- JAVASCRIPT -->
+
+  <script src="data.js"></script>
+
+  <script src="analytics.js"></script>
+
+  <script src="recovery.js"></script>
+
+  <script src="refugee.js"></script>
+
+  <script src="infrastructure.js"></script>
+
+  <script src="map.js"></script>
+
+  <script src="notifications.js"></script>
+
+  <script src="chatbot.js"></script>
+
+  <script src="voice-ai.js"></script>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
